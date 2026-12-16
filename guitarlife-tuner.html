@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GuitarLife Tuner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎸 GuitarLife</h1>
+      <p>Professional Guitar Tuner</p>
+    </header>
+
+    <main>
+      <div class="tuner-card">
+        <div class="top-row">
+          <span>GUITAR TUNER</span>
+          <span id="mode">AUTO MODE</span>
+        </div>
+
+        <div id="note">E</div>
+        <div id="stringNumber">STRING 6</div>
+
+        <div id="frequency">Play a guitar string</div>
+
+        <div class="meter">
+          <div class="meter-labels">
+            <span>TOO LOW</span>
+            <span>PERFECT</span>
+            <span>TOO HIGH</span>
+          </div>
+
+          <div class="meter-line"></div>
+          <div class="yellow-rod"></div>
+          <div id="movingRod"></div>
+        </div>
+
+        <div id="status">Ready to tune</div>
+        <div id="cents">Pluck a string to begin</div>
+
+        <button id="startButton">🎤 START TUNING</button>
+        <button id="stopButton">STOP</button>
+      </div>
+
+      <h2>Standard Guitar Tuning</h2>
+
+      <div class="strings">
+        <div class="string"><b>E</b><small>6th</small></div>
+        <div class="string"><b>A</b><small>5th</small></div>
+        <div class="string"><b>D</b><small>4th</small></div>
+        <div class="string"><b>G</b><small>3rd</small></div>
+        <div class="string"><b>B</b><small>2nd</small></div>
+        <div class="string"><b>E</b><small>1st</small></div>
+      </div>
+
+      <p class="footer-text">Listen • Tune • Play</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
