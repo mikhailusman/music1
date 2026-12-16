@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GuitarLife</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .site-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:18px 0; }
+    .nav-button, .string-button, .note-button {
+      background:#263a2d; color:#fff; border:1px solid #49634f;
+      border-radius:9px; padding:10px 14px; cursor:pointer;
+    }
+    .nav-button.active, .string-button.selected, .note-button.selected {
+      background:#65df91; color:#102016;
+    }
+    .page.hidden { display:none; }
+    .page { text-align:left; }
+    .page h2, .page h3 { text-align:center; }
+    .panel {
+      background:#1c2b21; border:1px solid #354c3b; border-radius:16px;
+      padding:18px; margin:18px 0; overflow-x:auto;
+    }
+    .string-picker, #noteButtons { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:15px 0; }
+    #barreDiagram { text-align:center; }
+    .diagram { width:min(100%,340px); height:auto; }
+    #barreInstructions { line-height:1.8; }
+    .fretboard-wrap { overflow-x:auto; padding:8px 0; }
+    #fretboard { min-width:680px; }
+    .fret-row { display:grid; grid-template-columns:35px repeat(13,minmax(38px,1fr)); }
+    .fret-number, .string-name, .fret-cell {
+      min-height:38px; border:1px solid #526653; display:flex;
+      align-items:center; justify-content:center;
+    }
+    .string-name { color:#65df91; font-weight:bold; }
+    .fret-number { color:#aebcaf; font-size:12px; }
+    .fret-cell { background:#b18a5d; }
+    .fret-dot {
+      width:25px; height:25px; border-radius:50%; background:#d5ef68;
+      color:#172019; display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:bold;
+    }
+    .help-text { color:#aebcaf; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎸 GuitarLife</h1>
+    <p>Professional Guitar Tuner, Chords & Notes</p>
+  </header>
+
+  <main>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-page="tunerPage">Tuner</button>
+      <button class="nav-button" data-page="chordsPage">Barre Chords</button>
+      <button class="nav-button" data-page="notesPage">Notes Library</button>
+    </nav>
+
+    <section id="tunerPage" class="page">
+      <div class="tuner-card">
+        <div class="top-row">
+          <span>GUITAR TUNER</span>
+          <span id="mode">MICROPHONE</span>
+        </div>
+
+        <div id="note">E</div>
+        <div id="stringNumber">STRING 6</div>
+        <div id="frequency">Play a guitar string</div>
+
+        <div class="meter">
+          <div class="meter-labels">
+            <span>TOO LOW</span>
+            <span>PERFECT</span>
+            <span>TOO HIGH</span>
+          </div>
+          <div class="meter-line"></div>
+          <div class="yellow-rod"></div>
+          <div id="movingRod"></div>
+        </div>
+
+        <div id="status">Ready to tune</div>
+        <div id="cents">Pluck a string to begin</div>
+
+        <div class="string-picker" aria-label="Choose a guitar string">
+          <button class="string-button selected" data-index="0">E · 6th</button>
+          <button class="string-button" data-index="1">A · 5th</button>
+          <button class="string-button" data-index="2">D · 4th</button>
+          <button class="string-button" data-index="3">G · 3rd</button>
+          <button class="string-button" data-index="4">B · 2nd</button>
+          <button class="string-button" data-index="5">E · 1st</button>
+        </div>
+
+        <button id="autoButton" class="active">AUTO ON</button>
+        <button id="startButton">🎤 START TUNING</button>
+        <button id="stopButton">STOP</button>
+        <p class="help-text">Allow microphone access when your browser asks.</p>
+      </div>
+
+      <h2>Standard Guitar Tuning</h2>
+      <div class="strings">
+        <div class="string"><b>E</b><small>6th</small></div>
+        <div class="string"><b>A</b><small>5th</small></div>
+        <div class="string"><b>D</b><small>4th</small></div>
+        <div class="string"><b>G</b><small>3rd</small></div>
+        <div class="string"><b>B</b><small>2nd</small></div>
+        <div class="string"><b>E</b><small>1st</small></div>
+      </div>
+    </section>
+
+    <section id="chordsPage" class="page hidden">
+      <h2>Barre Chord Library</h2>
+      <div class="panel">
+        <label for="barreRoot">Root note</label>
+        <select id="barreRoot"></select>
+
+        <label for="barreType">Chord shape</label>
+        <select id="barreType">
+          <option value="major">E-shape Major</option>
+          <option value="minor">E-shape Minor</option>
+          <option value="amajor">A-shape Major</option>
+          <option value="aminor">A-shape Minor</option>
+        </select>
+
+        <h3 id="barreName">F Major</h3>
+        <div id="barreDiagram"></div>
+        <p id="barreDescription" class="help-text">Choose a chord to see its diagram.</p>
+        <ol id="barreInstructions"></ol>
+      </div>
+    </section>
+
+    <section id="notesPage" class="page hidden">
+      <h2>Guitar Notes Library</h2>
+      <div class="panel">
+        <p class="help-text">Choose a note to find it across the guitar fretboard.</p>
+        <div id="noteButtons"></div>
+        <h3 id="selectedNote">C notes</h3>
+        <p id="noteDescription" class="help-text"></p>
+        <div class="fretboard-wrap">
+          <div id="fretboard"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-text">Listen • Tune • Learn • Play</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
